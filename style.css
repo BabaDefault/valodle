@@ -1,0 +1,213 @@
+:root {
+  --bg: #0f1418;
+  --panel: #1a2029;
+  --panel-2: #212932;
+  --line: #2c3540;
+  --text: #e8ecef;
+  --muted: #8a95a1;
+  --accent: #ff4655;
+  --accent-2: #4ce0d2;
+  --win: #4ce0d2;
+  --loss: #ff4655;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+
+#app {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 24px 20px 60px;
+}
+
+h1 {
+  font-size: 1.6rem;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  border-left: 4px solid var(--accent);
+  padding-left: 12px;
+  margin-bottom: 8px;
+}
+
+.round-indicator {
+  color: var(--muted);
+  margin-bottom: 18px;
+}
+
+/* Roster strip, shown on every screen */
+.roster-summary {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 8px;
+  margin-bottom: 22px;
+}
+.roster-slot {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 8px 10px;
+  text-align: center;
+}
+.roster-slot.empty { color: var(--muted); border-style: dashed; }
+.roster-slot .slot-name {
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--accent-2);
+  margin-bottom: 4px;
+}
+.roster-slot .slot-sub { font-size: 0.75rem; color: var(--muted); }
+
+/* Draft screen */
+.teams-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 16px;
+}
+.team-card {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 14px;
+}
+.team-header {
+  font-weight: 600;
+  margin-bottom: 10px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.region-tag {
+  font-size: 0.7rem;
+  color: var(--muted);
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  padding: 2px 6px;
+}
+.player-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.player-card {
+  background: var(--panel-2);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 10px 12px;
+  position: relative;
+}
+.player-card.locked { opacity: 0.35; }
+.player-slot-tag {
+  display: inline-block;
+  font-size: 0.65rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  background: var(--accent);
+  color: #0f1418;
+  border-radius: 4px;
+  padding: 2px 6px;
+  margin-bottom: 6px;
+  font-weight: 700;
+}
+.player-slot-tag.small { background: var(--panel); color: var(--accent-2); border: 1px solid var(--line); }
+.player-name { font-weight: 700; font-size: 1.05rem; }
+.player-roles { color: var(--accent-2); font-size: 0.8rem; margin-bottom: 6px; }
+.player-blurb { color: var(--muted); font-size: 0.82rem; margin-bottom: 8px; line-height: 1.35; }
+.player-traits { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+.trait-pill {
+  font-size: 0.7rem;
+  background: #10171c;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 3px 9px;
+  color: var(--text);
+}
+.locked-label {
+  text-align: center;
+  color: var(--muted);
+  font-size: 0.8rem;
+  padding: 8px 0 2px;
+}
+
+button.select-btn {
+  width: 100%;
+  background: var(--accent);
+  color: #0f1418;
+  border: none;
+  border-radius: 6px;
+  padding: 10px 14px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+  font-size: 0.85rem;
+}
+button.select-btn:hover { filter: brightness(1.1); }
+
+/* Bracket screen */
+.bracket-path {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 18px;
+  flex-wrap: wrap;
+}
+.bracket-node {
+  flex: 1;
+  min-width: 140px;
+  text-align: center;
+  padding: 8px;
+  border-radius: 6px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+.bracket-node.active { border-color: var(--accent); color: var(--text); }
+.bracket-node.done { border-color: var(--win); color: var(--win); }
+
+.results-log { margin-bottom: 18px; display: flex; flex-direction: column; gap: 8px; }
+.stage-result {
+  background: var(--panel);
+  border-left: 3px solid var(--line);
+  border-radius: 4px;
+  padding: 10px 12px;
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+.stage-result.win { border-left-color: var(--win); color: var(--text); }
+.stage-result.loss { border-left-color: var(--loss); color: var(--text); }
+
+.matchup-card {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 18px;
+}
+.matchup-title {
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--accent);
+  font-weight: 700;
+  margin-bottom: 4px;
+}
+.opponent-label { font-size: 1.1rem; margin-bottom: 12px; }
+.opp-roster {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 8px;
+  margin-bottom: 16px;
+}
+.opp-player {
+  background: var(--panel-2);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 8px 10px;
+  font-size: 0.85rem;
+}
+
+.result-screen h1 { border-left-color: var(--accent-2); }
